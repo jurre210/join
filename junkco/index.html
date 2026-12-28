@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Come to my junk shop</title>
+<meta property="og:title" content="Come to my junk shop">
+<meta property="og:description" content="Click to walk into my shop in Junk &amp; Co. Have Steam open.">
+<meta property="og:image" content="https://jurre210.github.io/join/junkco/card.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E8A33D">
+<link rel="icon" href="icon.png">
+<style>
+@font-face { font-family: Junkshop; src: url(junkshop.ttf); font-display: block; }
+* { box-sizing: border-box; margin: 0; }
+html { height: 100%; }
+body { min-height: 100%; display: flex; align-items: center; padding: 32px clamp(16px, 7vw, 120px); background: #E8A33D url(street.jpg) center / cover fixed; color: #2A1B18; font: 30px/1.15 Junkshop, monospace; }
+main { width: 100%; max-width: 560px; background: #FFF7E6; border: 4px solid #2A1B18; box-shadow: 0 8px 0 #2A1B1855; padding: 28px 32px 32px; }
+.logo { display: block; width: 260px; max-width: 80%; margin-bottom: 18px; }
+h1 { font-size: 50px; line-height: 1; font-weight: 400; margin-bottom: 14px; text-wrap: balance; }
+p { color: #7E6152; margin-bottom: 18px; }
+.code { display: inline-block; font-size: 40px; padding: 6px 16px 10px; margin-bottom: 18px; background: #F0D9AE; border: 4px solid #2A1B18; user-select: all; }
+a.go, a.get { display: block; padding: 14px 20px 20px; border: 4px solid #2A1B18; text-decoration: none; }
+a.go { font-size: 40px; background: #2F7A63; color: #FFF7E6; box-shadow: inset 0 -8px 0 #235C4B; }
+a.go:hover { background: #38907A; }
+a.get { background: #E8A33D; color: #2A1B18; box-shadow: inset 0 -8px 0 #C17F28; }
+a.get:hover { background: #F2B455; }
+a:focus-visible { outline: 4px solid #C8553D; outline-offset: 4px; }
+a:active { box-shadow: none; padding-top: 18px; padding-bottom: 16px; }
+.first { border-top: 4px solid #E6D3AC; margin-top: 28px; padding-top: 20px; }
+.first p { margin-bottom: 14px; }
+[hidden] { display: none !important; }
+@media (max-width: 520px) { body { font-size: 20px; } h1 { font-size: 40px; } a.go, .code { font-size: 30px; } main { padding: 20px; } }
+</style>
+<main>
+  <img class="logo" src="logo.png" alt="Junk &amp; Co.">
+  <div id="in">
+    <h1>Your friend's shop is open</h1>
+    <p>Have Steam open, then walk in.</p>
+    <a class="go" id="go" href="#">Walk in</a>
+    <div class="first">
+      <p id="help">First time? Get Fiasco and open it once. Then come back here and click Walk in. It gets the game for you.</p>
+      <a class="get" id="get" href="https://github.com/jurre210/doofus/releases/download/fiasco-4.8/Fiasco.exe">Get Fiasco for Windows</a>
+      <p style="margin:18px 0 8px">Or type this code in the game:</p>
+      <span class="code" id="code"></span>
+    </div>
+  </div>
+  <div id="no" hidden>
+    <h1>This link isn't complete</h1>
+    <p>There's no party code in it. Ask your friend to press Esc in their shop and click Copy invite link again.</p>
+  </div>
+  <div id="phone" hidden>
+    <h1>Open this on your computer</h1>
+    <p>Junk &amp; Co. is a game for Windows. Send the link to yourself and click it there.</p>
+  </div>
+</main>
+<script>
+// The code stays behind the #, so it never leaves your computer. Only letters, numbers and a dash get through.
+const show = id => { for (const k of ["in", "no", "phone"]) document.getElementById(k).hidden = k !== id; };
+function read() {
+  const c = (/^#([A-Za-z0-9-]{3,16})$/.exec(location.hash) || [])[1];
+  if (!c) return show("no");
+  if (/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)) return show("phone");
+  show("in"); document.getElementById("code").textContent = c.toUpperCase();
+  const to = document.getElementById("go").href = "fiasco://join/junkco/" + c.toUpperCase();
+  // Chrome and Edge ask "Open Fiasco?" by themselves. Firefox would leave the page when Fiasco isn't there, so there you click.
+  if (/Chrome\//.test(navigator.userAgent) && document.visibilityState === "visible") setTimeout(() => { location.href = to; }, 400);      // the page first, then the question
+}
+addEventListener("hashchange", read); read();
+// always the newest Fiasco; when this doesn't work the link above is still a good one
+fetch("https://raw.githubusercontent.com/jurre210/doofus/main/box/games.json").then(r => r.json()).then(d => { const u = d.box.exe; if (u.startsWith("https://github.com/jurre210/doofus/releases/download/")) document.getElementById("get").href = u; }).catch(() => {});
+</script>
+</html>
